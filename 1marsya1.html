@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>for marsyaa 🤍</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;600&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    overflow-x: hidden;
+    font-family: 'Playfair Display', serif;
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+    color: white;
+}
+
+/* glitter effect */
+body::after {
+    content: "";
+    position: fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background-image: radial-gradient(white 1px, transparent 1px);
+    background-size: 40px 40px;
+    opacity: 0.15;
+    pointer-events: none;
+}
+
+/* password screen */
+#passwordScreen {
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+input {
+    padding:10px;
+    border-radius:20px;
+    border:none;
+    margin-top:10px;
+}
+
+button {
+    padding:10px 25px;
+    border-radius:20px;
+    border:none;
+    margin-top:15px;
+    cursor:pointer;
+}
+
+/* main */
+#mainContent {
+    display:none;
+    padding:80px 20px;
+    text-align:center;
+}
+
+.main-title {
+    font-family: 'Great Vibes', cursive;
+    font-size:80px;
+}
+
+.section {
+    max-width:800px;
+    margin:40px auto;
+    line-height:1.9;
+    font-family:'Quicksand', sans-serif;
+    color:#ffe6ff;
+    font-size:19px;
+}
+
+/* gallery */
+.gallery {
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+.gallery img {
+    width:200px;
+    margin:10px;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.3);
+    transition:0.4s;
+}
+
+.gallery img:hover {
+    transform:scale(1.1);
+}
+
+/* floating hearts */
+.heart {
+    position: fixed;
+    bottom:-10px;
+    animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+    0% {transform:translateY(0); opacity:0.8;}
+    100% {transform:translateY(-100vh); opacity:0;}
+}
+
+.footer {
+    margin-top:50px;
+    font-size:22px;
+    color:#ffd6ff;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgmusic" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- password -->
+<div id="passwordScreen">
+    <h2 style="font-family:Great Vibes; font-size:50px;">hi marsyaa 🤍</h2>
+    <p>enter our special password to continue</p>
+    <input type="password" id="passwordInput">
+    <button onclick="checkPassword()">enter</button>
+    <p id="wrong" style="color:pink;"></p>
+</div>
+
+<!-- main -->
+<div id="mainContent">
+    <div class="main-title">heloo marsyaa ✨💜</div>
+
+    <div class="section">
+        <p id="type1"></p>
+    </div>
+
+    <div class="section">
+        <h2>what i’m changing 💗</h2>
+        - no more spamming calls (respecting ur time and not interrupting everything u do) <br>
+        - i will calmly wait when u don’t reply because u have ur own life too <br>
+        - i will control my jealousy before reacting emotionally <br>
+        - i will respect ur space
+    </div>
+
+    <div class="section">
+        these are our memories together before i made u feel like this 🤍
+        <div class="gallery">
+            <img src="photo1.jpg">
+            <img src="photo2.jpg">
+            <img src="photo3.jpg">
+            <img src="photo4.jpg">
+            <img src="photo5.jpg">
+        </div>
+    </div>
+
+    <div class="section">
+        <p id="type2"></p>
+    </div>
+
+    <div class="footer">
+        always choosing u 🤍✨
+    </div>
+</div>
+
+<script>
+
+const correctPassword = "marsya"; // change this
+
+function checkPassword() {
+    const input = document.getElementById("passwordInput").value;
+    if(input === correctPassword){
+        document.getElementById("passwordScreen").style.display="none";
+        document.getElementById("mainContent").style.display="block";
+        document.getElementById("bgmusic").play();
+        createHearts();
+        typeWriter();
+    } else {
+        document.getElementById("wrong").innerText="wrong password sayang 🤍";
+    }
+}
+
+/* typewriter */
+function typeWriter() {
+
+const text1 = "i know it’s hard for u right now to adapt to this situation as ur best friend already flew to australia to continue her studies, and i made things worse by repeating the same problems that made u annoyed and tired. i admit everything. i spam calls when i feel anxious, and i get jealous easily when i overthink. those things made u feel overwhelmed and made u want to have ur own time alone. i really want to spend my holiday with u, especially during ur study break.";
+
+const text2 = "i still love u marsya like i always do. maybe the spark in u slowly faded, and that’s why i’m here — not to pressure u, but to be the lighter that keeps the spark alive. i want to rebuild what once felt safe between us. please accept me back as ur boyfriend, sayang.";
+
+let i = 0;
+let j = 0;
+
+function type1(){
+    if(i < text1.length){
+        document.getElementById("type1").innerHTML += text1.charAt(i);
+        i++;
+        setTimeout(type1, 25);
+    } else {
+        setTimeout(type2, 800);
+    }
+}
+
+function type2(){
+    if(j < text2.length){
+        document.getElementById("type2").innerHTML += text2.charAt(j);
+        j++;
+        setTimeout(type2, 25);
+    }
+}
+
+type1();
+}
+
+/* hearts */
+function createHearts(){
+    setInterval(()=>{
+        const heart=document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML="🤍";
+        heart.style.left=Math.random()*100+"vw";
+        heart.style.fontSize=(Math.random()*20+15)+"px";
+        document.body.appendChild(heart);
+        setTimeout(()=>heart.remove(),6000);
+    },500);
+}
+
+</script>
+
+</body>
+</html>
